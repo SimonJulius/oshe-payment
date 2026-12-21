@@ -41,13 +41,16 @@ func TestIntegration(t *testing.T) {
 	defer pool.Close()
 	for _, cmd := range []string{"up", "up", "status"} {
 		v, err := Migrate(ctx, url, cmd)
-		if err != nil || v != 2 {
+		if err != nil || v != 3 {
 			t.Fatalf("%s: version=%d err=%v", cmd, v, err)
 		}
 	}
 	var timezone string
 	if err := pool.QueryRow(ctx, "SHOW timezone").Scan(&timezone); err != nil || timezone != "UTC" {
 		t.Fatalf("timezone=%s err=%v", timezone, err)
+	}
+	if v, err := Migrate(ctx, url, "down"); err != nil || v != 2 {
+		t.Fatalf("auth rollback: %d %v", v, err)
 	}
 	// Roll back the notification migration before testing the foundation guard.
 	if v, err := Migrate(ctx, url, "down"); err != nil || v != 1 {

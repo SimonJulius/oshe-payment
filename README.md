@@ -15,6 +15,7 @@ The project intentionally begins as a modular monolith to keep development and o
 ## Documentation
 
 - [Architecture Overview](./docs/architecture/overview.md)
+- [Authentication and Access Architecture](./docs/architecture/authentication.md)
 - [Notification Architecture](./docs/architecture/notification.md)
 - [Architecture Decision Records](./docs/adr/)
 - [SQL and PostgreSQL decision](./docs/adr/003_use-postgresql.md)
