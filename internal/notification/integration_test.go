@@ -24,7 +24,7 @@ func TestPostgresIntegration(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
-	if v, e := postgres.Migrate(ctx, url, "up"); e != nil || v != 2 {
+	if v, e := postgres.Migrate(ctx, url, "up"); e != nil || v != 3 {
 		t.Fatalf("migrate: %d %v", v, e)
 	}
 	pool, e := postgres.Open(ctx, url)
